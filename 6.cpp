@@ -40,15 +40,22 @@ void pr(){
     int z=1,k=1,p,q;
     int n;
     cout<<"Введите порядок маг. квадрата "<<endl;
-    while(!(cin>>n)||n<=0||n==2||n==1){
-        if(n==2||n==1)
-            cout<<"нет магического квадрата порядка 1 или 2"<<endl;
-        else {
+    while(true){
+        if(!(cin>>n)){
+            logger.warning("Вместо порядка магического квадрата введено не число");
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
+            continue;
         }
-}cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        if(n<=0||n==1||n==2){
+            logger.warning("Введён недопустимый порядок магического квадрата");
+            cout<<"Нет магического квадрата порядка 1 или 2. Введите допустимый порядок"<<endl;
+            continue;
+        }
+        break;
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 cout<<endl<<"Магическое число равно "<<n*(n*n+1)/2<<endl;
 logger.info("Порядок магического квадрата: " + to_string(n));
 logger.info("Магическое число: " + to_string(n*(n*n+1)/2));
@@ -132,11 +139,13 @@ int main(){
 
 do{
     while(!(cin>>N)){
+    logger.warning("В меню введено не число");
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
 }cin.ignore(numeric_limits<streamsize>::max(), '\n');
 if (N!=1 && N!=2){
+logger.warning("Выбран несуществующий пункт меню");
 cout<<"Введите один из вариантов данных вам(1/2)"<<endl;
 }
 }while (N!=1 && N !=2);
@@ -149,6 +158,7 @@ if (N==1){
 cout<<"Хотите повторить программу (y/n)?"<<endl;
 cin>>ans; 
 if (ans!='y' && ans!='n'){
+logger.warning("Введён некорректный ответ на вопрос о повторе программы");
 cout<<"Введите один из вариантов данных вам(y/n)"<<endl;
 }
 }while (ans!='y' && ans !='n');
