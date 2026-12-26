@@ -10,12 +10,14 @@ void pr(){
     int n,m;
     cout<<"Введите размеры поля для игры в сапёра (nxm) \n Введите n(количество строк)"<<endl;
     while(!(cin>>n)||n<=0){
+    logger.warning("Введено некорректное количество строк поля");
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
 }cin.ignore(numeric_limits<streamsize>::max(), '\n');
 cout<<"количество столбиков(m)"<<endl;
 while(!(cin>>m)||m<=0){
+    logger.warning("Введено некорректное количество столбцов поля");
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
@@ -29,6 +31,7 @@ cout<<"Введите поле для сапёра('-' - нет мины '*' - �
 for(int i=1;i<(n+1);i++){
     for (int j=1;j<(m+1);j++){
         while(!(cin>>a[i][j])||(a[i][j]!='*'&&a[i][j]!='-')){
+    logger.warning("Введён недопустимый символ клетки поля сапёра");
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
@@ -91,11 +94,13 @@ int main(){
 
 do{
     while(!(cin>>N)){
+    logger.warning("В меню введено не число");
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
     cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
 }
 if (N!=1 && N!=2){
+logger.warning("Выбран несуществующий пункт меню");
 cout<<"Введите один из вариантов данных вам(1/2)"<<endl;
 }
 }while (N!=1 && N !=2);
@@ -109,6 +114,7 @@ if (N==1){
 cout<<"Хотите повторить программу (y/n)?"<<endl;
 cin>>ans; 
 if (ans!='y' && ans!='n'){
+logger.warning("Введён некорректный ответ на вопрос о повторе программы");
 cout<<"Введите один из вариантов данных вам(y/n)"<<endl;
 }
 }while (ans!='y' && ans !='n');
