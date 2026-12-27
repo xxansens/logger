@@ -1,5 +1,6 @@
 #include <iostream>
-#include <limits>
+#include <sstream>
+#include <string>
 #include "arrays.h"
 using namespace std;
 
@@ -29,37 +30,70 @@ public:
     int* operator[](int i) { return data[i]; }
 };
 
-void pr(int& n) {
-    cout << "Введите порядок квадратных массивов (a, b, c)\n";
-    while (!(cin >> n) || n <= 0) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+bool readInt(int& value) {
+    string token;
+    while (cin >> token) {
+        istringstream input(token);
+        int parsed;
+        if ((input >> parsed) && input.eof()) {
+            value = parsed;
+            return true;
+        }
         cout << "Неправильный ввод, попробуйте ещё раз\n";
+    }
+    return false;
+}
+
+bool readPositiveInt(int& value) {
+    while (true) {
+        if (!readInt(value)) return false;
+        if (value > 0) return true;
+        cout << "Число должно быть больше нуля. Попробуйте ещё раз\n";
     }
 }
 
-void vvod(int n, Matrix& b, Matrix& c) {
-    cout << "Введите значения для элементов массива B (" << n * n << " штук)\n";
+bool readMenu(int& choice) {
+    cout << "Добрый день, пользователь, выберите пункт из меню\n"
+         << "1. Запустить программу\n2. Выйти\n";
+    while (true) {
+        if (!readInt(choice)) return false;
+        if (choice == 1 || choice == 2) return true;
+        cout << "Введите один из вариантов (1/2)\n";
+    }
+}
+
+bool readRepeatAnswer(char& answer) {
+    string token;
+    while (cin >> token) {
+        if (token == "y" || token == "n") {
+            answer = token[0];
+            return true;
+        }
+        cout << "Введите один из вариантов (y/n)\n";
+    }
+    return false;
+}
+
+bool pr(int& n) {
+    cout << "Введите порядок квадратных массивов (a, b, c)\n";
+    return readPositiveInt(n);
+}
+
+bool vvod(int n, Matrix& b, Matrix& c) {
+    cout << "Введите значения для элементов массива B (" << 1LL * n * n << " штук)\n";
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < n; ++j) {
-            while (!(cin >> b[i][j])) {
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                cout << "Неправильный ввод, попробуйте ещё раз\n";
-            }
+            if (!readInt(b[i][j])) return false;
         }
     }
 
-    cout << "Введите значения для элементов массива C (" << n * n << " штук)\n";
+    cout << "Введите значения для элементов массива C (" << 1LL * n * n << " штук)\n";
     for (int i = 0; i < n; ++i) {
         for (int j = 0; j < n; ++j) {
-            while (!(cin >> c[i][j])) {
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                cout << "Неправильный ввод, попробуйте ещё раз\n";
-            }
+            if (!readInt(c[i][j])) return false;
         }
     }
+    return true;
 }
 
 void vivod(int n, Matrix& a, Matrix& b, Matrix& c) {
@@ -76,17 +110,10 @@ void vivod(int n, Matrix& a, Matrix& b, Matrix& c) {
 
 int main() {
     int N;
-    cout << "Добрый день, пользователь, выберите пункт из меню\n"
-         << "1. Запустить программу\n2. Выйти\n";
-
-    do {
-        while (!(cin >> N)) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Неправильный ввод, попробуйте ещё раз\n";
-        }
-        if (N != 1 && N != 2) cout << "Введите один из вариантов (1/2)\n";
-    } while (N != 1 && N != 2);
+    if (!readMenu(N)) {
+        cout << "\nВвод завершён. До свидания\n";
+        return 0;
+    }
 
     if (N == 1) {
         cout << "Задание номер 1 в13 (замена элементов массива A на наибольшие по модулю элементы B и C с теми же координатами)\n"
@@ -94,19 +121,24 @@ int main() {
         char ans;
         do {
             int n;
-            pr(n);
+            if (!pr(n)) {
+                cout << "\nВвод завершён. До свидания\n";
+                return 0;
+            }
 
             Matrix a(n), b(n), c(n);
-            vvod(n, b, c);
+            if (!vvod(n, b, c)) {
+                cout << "\nВвод завершён. До свидания\n";
+                return 0;
+            }
             zam(n, a.getData(), b.getData(), c.getData());
             vivod(n, a, b, c);
 
-            do {
-                cout << "Хотите повторить программу (y/n)?\n";
-                cin >> ans;
-                if (ans != 'y' && ans != 'n')
-                    cout << "Введите один из вариантов (y/n)\n";
-            } while (ans != 'y' && ans != 'n');
+            cout << "Хотите повторить программу (y/n)?\n";
+            if (!readRepeatAnswer(ans)) {
+                cout << "\nВвод завершён. До свидания\n";
+                return 0;
+            }
         } while (ans != 'n');
     }
 
