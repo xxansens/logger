@@ -1,5 +1,5 @@
 #include <iostream>
-#include <limits>
+#include <sstream>
 #include <string>
 #include "mydll.h"
 using namespace std;
@@ -25,62 +25,106 @@ public:
     double& operator[](int i) { return data[i]; }
 };
 
-int pr() {
-    int n;
-    cout << "Введите размер массива\n";
-    while (!(cin >> n) || n <= 0) {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+bool readInt(int& value) {
+    string token;
+    while (cin >> token) {
+        istringstream input(token);
+        int parsed;
+        if ((input >> parsed) && input.eof()) {
+            value = parsed;
+            return true;
+        }
         cout << "Неправильный ввод, попробуйте ещё раз\n";
     }
-    return n;
+    return false;
 }
 
-void vvod(DynamicArray& a, int n) {
+bool readDouble(double& value) {
+    string token;
+    while (cin >> token) {
+        istringstream input(token);
+        double parsed;
+        if ((input >> parsed) && input.eof() && std::isfinite(parsed)) {
+            value = parsed;
+            return true;
+        }
+        cout << "Неправильный ввод, попробуйте ещё раз\n";
+    }
+    return false;
+}
+
+bool readPositiveInt(int& value) {
+    while (true) {
+        if (!readInt(value)) return false;
+        if (value > 0) return true;
+        cout << "Число должно быть больше нуля. Попробуйте ещё раз\n";
+    }
+}
+
+bool readMenu(int& choice) {
+    cout << "Добрый день, пользователь, выберите пункт из меню\n"
+         << "1. Запустить программу\n2. Выйти\n";
+    while (true) {
+        if (!readInt(choice)) return false;
+        if (choice == 1 || choice == 2) return true;
+        cout << "Введите один из вариантов (1/2)\n";
+    }
+}
+
+bool readRepeatAnswer(string& answer) {
+    while (cin >> answer) {
+        if (answer == "y" || answer == "n") return true;
+        cout << "Введите один из вариантов (y/n)\n";
+    }
+    return false;
+}
+
+bool pr(int& n) {
+    cout << "Введите размер массива\n";
+    return readPositiveInt(n);
+}
+
+bool vvod(DynamicArray& a, int n) {
     cout << "Введите элементы массива A размером " << n << '\n';
     for (int i = 1; i <= n; ++i) {
-        while (!(cin >> a[i])) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Неправильный ввод, попробуйте ещё раз\n";
-        }
+        if (!readDouble(a[i])) return false;
     }
+    return true;
 }
 
 int main() {
     int N;
-    cout << "Добрый день, пользователь, выберите пункт из меню\n"
-         << "1. Запустить программу\n2. Выйти\n";
-
-    do {
-        while (!(cin >> N)) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Неправильный ввод, попробуйте ещё раз\n";
-        }
-        if (N != 1 && N != 2) cout << "Введите один из вариантов (1/2)\n";
-    } while (N != 1 && N != 2);
+    if (!readMenu(N)) {
+        cout << "\nВвод завершён. До свидания\n";
+        return 0;
+    }
 
     if (N == 1) {
         cout << "Задание номер 2 (проверка условия Ai <= i^2 с помощью разбиения массива пополам до одного элемента)\n"
              << "Выполнил Коршиков Никита\n";
         string ans;
         do {
-            int q = pr();
+            int q;
+            if (!pr(q)) {
+                cout << "\nВвод завершён. До свидания\n";
+                return 0;
+            }
             DynamicArray a(q);
-            vvod(a, q);
+            if (!vvod(a, q)) {
+                cout << "\nВвод завершён. До свидания\n";
+                return 0;
+            }
 
             if (check(a.getData(), 1, q))
                 cout << "Существует\n";
             else
                 cout << "Не существует\n";
 
-            do {
-                cout << "Хотите повторить программу (y/n)?\n";
-                cin >> ans;
-                if (ans != "y" && ans != "n")
-                    cout << "Введите один из вариантов (y/n)\n";
-            } while (ans != "y" && ans != "n");
+            cout << "Хотите повторить программу (y/n)?\n";
+            if (!readRepeatAnswer(ans)) {
+                cout << "\nВвод завершён. До свидания\n";
+                return 0;
+            }
         } while (ans != "n");
     }
 
