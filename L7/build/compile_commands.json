@@ -1,0 +1,14 @@
+[
+{
+  "directory": "E:/нет/vs code/L7)/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -std=gnu++17 -o CMakeFiles\\task1.dir\\main.cpp.obj -c \"E:\\нет\\vs code\\L7)\\main.cpp\"",
+  "file": "E:/нет/vs code/L7)/main.cpp",
+  "output": "E:/нет/vs code/L7)/build/CMakeFiles/task1.dir/main.cpp.obj"
+},
+{
+  "directory": "E:/нет/vs code/L7)/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe -std=gnu++17 -o CMakeFiles\\task1.dir\\f.cpp.obj -c \"E:\\нет\\vs code\\L7)\\f.cpp\"",
+  "file": "E:/нет/vs code/L7)/f.cpp",
+  "output": "E:/нет/vs code/L7)/build/CMakeFiles/task1.dir/f.cpp.obj"
+}
+]
