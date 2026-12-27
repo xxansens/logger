@@ -1,122 +1,140 @@
 #include <iostream>
-#include <iomanip>
 #include <limits>
-#include <cmath>
 using namespace std;
-void pr(int &n,int &m){
-    int k=0;
-    cout<<"Введите размеры двумерного массива n ( количество строк)\n";
-    while(!(cin>>n)||n<=0){
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
-    
-}cin.ignore(numeric_limits<streamsize>::max(), '\n');
-cout<<"m ( количество столбцов)\n";
-    while(!(cin>>m)||m<=0){
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
-}cin.ignore(numeric_limits<streamsize>::max(), '\n');
-}
-void vvod(double** a,int n,int m){
-cout<<"Введите элементы для массива размерами "<<n<<"x"<<m<<endl;
-for (int i=0;i<n;i++){
-    for (int j=0;j<m;j++){
-        while(!(cin>>a[i][j])){
-           cin.clear();
-           cin.ignore(numeric_limits<streamsize>::max(), '\n');
-           cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
-        }
-    }
-}
-}
-void s0(double** a,int n,int m){
-    int k=0;
-cout<<"Начальный массив:"<<endl;
-for (int i=0;i<n;i++){
-    for (int j=0;j<m;j++){
-        cout<<" "<<a[i][j];
-    }
-    cout<<"\n";
-}
-cout<<"Индексы элементов с 0:";
-for (int i=0;i<n;i++){
-    for (int j=0;j<m;j++){
-       if(a[i][j]==0){
-        k++;
-        cout<<" ("<<i<<","<<j<<')';
-       }
-    }
-}
-cout<<"Всего таких элементов "<<k<<endl;
-}
-void mas(double**a,int n,int m){
-    double temp;
-    int q=0;
-for (int i=0;i<n;i++){
-    for (int j=0;j<m;j++){
-            temp=a[i][j];
-            a[i][j]=a[n-1-i][m-1-j];
-            a[n-1-i][m-1-j]=temp;
-            q++;
-            if(q==(m*n/2))
-            return ;
-        }
-}
-}
-void final(double**a,int n,int m){
-cout<<"Конечный массив:"<<endl;
-for (int i=0;i<n;i++){
-    for (int j=0;j<m;j++){
-        cout<<" "<<a[i][j];
-    }
-    cout<<"\n";
-}
-for(int i=0;i<n;i++)
-delete[] a[i];
-delete[] a;
-}
-int main(){ 
-    int N;
-    cout<<"Добрый день, пользователь, выберите пункт из меню \n 1.Запустить программу \n 2.Выйти"<<endl;
 
-do{
-    while(!(cin>>N)){
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cout<<"Неправильный ввод, попробуйте ещё раз"<<endl;
-}cin.ignore(numeric_limits<streamsize>::max(), '\n');
-if (N!=1 && N!=2){
-cout<<"Введите один из вариантов данных вам(1/2)"<<endl;
+// Конструктор создаёт двумерный массив, деструктор удаляет его.
+class Matrix {
+private:
+    int rows, cols;
+    double** data;
+
+public:
+    Matrix(int n, int m) : rows(n), cols(m), data(new double*[n]) {
+        for (int i = 0; i < rows; ++i) {
+            data[i] = new double[cols]{};
+        }
+    }
+
+    ~Matrix() {
+        for (int i = 0; i < rows; ++i) {
+            delete[] data[i];
+        }
+        delete[] data;
+    }
+
+    Matrix(const Matrix&) = delete;
+    Matrix& operator=(const Matrix&) = delete;
+
+    double* operator[](int i) { return data[i]; }
+};
+
+void pr(int& n, int& m) {
+    cout << "Введите размеры двумерного массива n (количество строк)\n";
+    while (!(cin >> n) || n <= 0) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Неправильный ввод, попробуйте ещё раз\n";
+    }
+    cout << "m (количество столбцов)\n";
+    while (!(cin >> m) || m <= 0) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Неправильный ввод, попробуйте ещё раз\n";
+    }
 }
-}while (N!=1 && N !=2);
-if (N==1){
-    cout<<"Задание номер 4 (Создание двумерного динамического массива вещественных чисел, определение нулевых элементов с их индексами и общим количеством, перестановка элементов массива в обратном порядке и вывод на экран \n выполнил Коршиков Никита."<<endl;
-    char ans;
-    do{
-    int n,m;
-    pr(n,m);
-    double** a=new double*[n];
-    for (int i=0;i<n;i++)
-       a[i]=new double[m];
-    vvod(a,n,m);
-    s0(a,n,m);
-    mas(a,n,m);
-    final(a,n,m);
-    do{
-cout<<"Хотите повторить программу (y/n)?"<<endl;
-cin>>ans; 
-if (ans!='y' && ans!='n'){
-cout<<"Введите один из вариантов данных вам(y/n)"<<endl;
+
+void vvod(Matrix& a, int n, int m) {
+    cout << "Введите элементы для массива размерами " << n << "x" << m << '\n';
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < m; ++j) {
+            while (!(cin >> a[i][j])) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "Неправильный ввод, попробуйте ещё раз\n";
+            }
+        }
+    }
 }
-}while (ans!='y' && ans !='n');
-    }while ( ans !='n');
-    cout<<"До свидания";
+
+void s0(Matrix& a, int n, int m) {
+    int k = 0;
+    cout << "Начальный массив:\n";
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < m; ++j) cout << " " << a[i][j];
+        cout << '\n';
+    }
+
+    cout << "Индексы элементов с 0:";
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < m; ++j) {
+            if (a[i][j] == 0) {
+                ++k;
+                cout << " (" << i << "," << j << ')';
+            }
+        }
+    }
+    cout << "\nВсего таких элементов " << k << '\n';
+}
+
+void mas(Matrix& a, int n, int m) {
+    int total = n * m;
+    for (int i = 0; i < total / 2; ++i) {
+        int r1 = i / m;
+        int c1 = i % m;
+        int opposite = total - 1 - i;
+        int r2 = opposite / m;
+        int c2 = opposite % m;
+
+        double temp = a[r1][c1];
+        a[r1][c1] = a[r2][c2];
+        a[r2][c2] = temp;
+    }
+}
+
+void final(Matrix& a, int n, int m) {
+    cout << "Конечный массив:\n";
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < m; ++j) cout << " " << a[i][j];
+        cout << '\n';
+    }
+}
+
+int main() {
+    int N;
+    cout << "Добрый день, пользователь, выберите пункт из меню\n"
+         << "1. Запустить программу\n2. Выйти\n";
+
+    do {
+        while (!(cin >> N)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Неправильный ввод, попробуйте ещё раз\n";
+        }
+        if (N != 1 && N != 2) cout << "Введите один из вариантов (1/2)\n";
+    } while (N != 1 && N != 2);
+
+    if (N == 1) {
+        cout << "Задание номер 4 (поиск нулевых элементов и перестановка элементов массива в обратном порядке)\n"
+             << "Выполнил Коршиков Никита\n";
+        char ans;
+        do {
+            int n, m;
+            pr(n, m);
+            Matrix a(n, m);
+            vvod(a, n, m);
+            s0(a, n, m);
+            mas(a, n, m);
+            final(a, n, m);
+
+            do {
+                cout << "Хотите повторить программу (y/n)?\n";
+                cin >> ans;
+                if (ans != 'y' && ans != 'n')
+                    cout << "Введите один из вариантов (y/n)\n";
+            } while (ans != 'y' && ans != 'n');
+        } while (ans != 'n');
+    }
+
+    cout << "До свидания";
     return 0;
-}
-else{
-    cout<<"До свидания";
-    return 0;
-}
 }
