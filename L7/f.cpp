@@ -266,21 +266,14 @@ void task2()
 
 bool checkNumber(string number, unsigned int prime)
 {
+    if (prime == 0)
+        return false;
+
     unsigned int remainder = 0;
 
-    for (char bit : number )
+    for (char bit : number)
     {
-        unsigned int steps = remainder + remainder;
-
-        if (bit == '1')
-            ++steps;
-        for (unsigned int i = 0; i < steps; ++i)
-        {
-            ++remainder;
-
-            if (remainder == prime)
-                remainder = 0;
-        }
+        remainder = (remainder * 2 + (bit == '1' ? 1 : 0)) % prime;
     }
 
     return remainder == 0;
